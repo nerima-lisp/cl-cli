@@ -80,8 +80,7 @@ non-whitespace input was not fully consumed."
   "True when every character of STRING that DIGIT-CHAR-P accepts is an ASCII digit.
 
 PARSE-INTEGER reads digits through DIGIT-CHAR-P, which on SBCL also accepts
-fullwidth and other non-ASCII digits such as U+FF13 and U+0663. A caller that
-must accept only ASCII digits checks this first."
+fullwidth and other non-ASCII digits such as U+FF13 and U+0663."
   (every (lambda (char) (or (char<= #\0 char #\9) (not (digit-char-p char))))
          string))
 

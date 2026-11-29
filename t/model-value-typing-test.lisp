@@ -201,7 +201,9 @@
          #xFF13 #x0663 #x0966                               ; non-ASCII digits
          #x61 #x62 #x58 #x59                                ; letters
          #x2B #x2D))                                        ; signs
-  "Odd-sized alphabet mixing ASCII digits, non-ASCII digits, letters, and signs.")
+  "Alphabet mixing ASCII digits, non-ASCII digits, letters, and signs.
+Its size (19) is odd because the cl-weave generator of older versions is
+biased when the alphabet size is even.")
 
 (defun ascii-integer-text-p (text)
   "True when TEXT is an optional leading sign followed by one or more ASCII digits."
