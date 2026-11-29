@@ -87,9 +87,10 @@ is a usage error -- the reliable trigger for run-app's stderr help path."
     (with-env (("COLUMNS" "-5"))
       (expect (eq nil (cl-cli::%resolve-help-width :auto (make-string-output-stream))))))
 
-  (it "yields NIL under :width :auto when COLUMNS holds a non-ASCII digit"
-    (with-env (("COLUMNS" (map 'string #'code-char '(#xFF18 #xFF10))))
-      (expect (eq nil (cl-cli::%resolve-help-width :auto (make-string-output-stream))))))
+  (it "reads no width from a COLUMNS value that holds a non-ASCII digit"
+    ;; Called directly: ECL cannot store a non-base string in the environment.
+    (expect (eq nil (cl-cli::%positive-integer-or-nil
+                     (map 'string #'code-char '(#xFF18 #xFF10))))))
 
   (it "wires :color :auto through run-app so CLICOLOR_FORCE styles error help"
     (with-env (("NO_COLOR" "") ("CLICOLOR_FORCE" "1"))
