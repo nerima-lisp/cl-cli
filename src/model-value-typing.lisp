@@ -76,10 +76,20 @@ non-whitespace input was not fully consumed."
           value))
     (error () nil)))
 
+(defun ascii-digits-only-p (string)
+  "True when every character of STRING that DIGIT-CHAR-P accepts is an ASCII digit.
+
+PARSE-INTEGER reads digits through DIGIT-CHAR-P, which on SBCL also accepts
+fullwidth and other non-ASCII digits such as U+FF13 and U+0663. A caller that
+must accept only ASCII digits checks this first."
+  (every (lambda (char) (or (char<= #\0 char #\9) (not (digit-char-p char))))
+         string))
+
 (defun %parse-typed-integer (raw)
   ;; PARSE-INTEGER (no :junk-allowed) already rejects trailing/leading junk but
   ;; permits surrounding whitespace, which matches how a shell would pass "3".
-  (let ((value (ignore-errors (parse-integer raw))))
+  (let ((value (and (ascii-digits-only-p raw)
+                    (ignore-errors (parse-integer raw)))))
     (if (integerp value)
         value
         (error "Expected an integer, got: ~A" raw))))

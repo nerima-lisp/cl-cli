@@ -194,3 +194,27 @@
   (it "rejects :type combined with :parser on a positional"
     (signals-invalid-specification
       (make-positional :key :port :type :integer :parser #'identity))))
+
+(defparameter +integer-probe-alphabet+
+  (map 'string #'code-char
+       '(#x30 #x31 #x32 #x33 #x34 #x35 #x36 #x37 #x38 #x39 ; ASCII digits
+         #xFF13 #x0663 #x0966                               ; non-ASCII digits
+         #x61 #x62 #x58 #x59                                ; letters
+         #x2B #x2D))                                        ; signs
+  "Odd-sized alphabet mixing ASCII digits, non-ASCII digits, letters, and signs.")
+
+(defun ascii-integer-text-p (text)
+  "True when TEXT is an optional leading sign followed by one or more ASCII digits."
+  (let ((start (if (and (plusp (length text)) (find (char text 0) "+-")) 1 0)))
+    (and (< start (length text))
+         (every (lambda (char) (char<= #\0 char #\9)) (subseq text start)))))
+
+(describe-sequential "typed integer digits"
+  (it-property "accepts an integer value only when it is ASCII digits with an optional sign"
+      ((text (gen-string :min-length 1 :max-length 6 :alphabet +integer-probe-alphabet+)))
+    (let ((app (typed-option-app :type :integer))
+          (argv (list "tool" (format nil "--count=~A" text))))
+      (if (ascii-integer-text-p text)
+          (expect (option-value (parse-argv app argv) :count)
+                  :to-equal (parse-integer text))
+          (signals cli-invalid-option-value (parse-argv app argv))))))

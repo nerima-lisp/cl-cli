@@ -16,7 +16,8 @@
 
 (defun %positive-integer-or-nil (string)
   "Parse STRING to a positive integer, or NIL when it is not one."
-  (let ((n (ignore-errors (parse-integer string :junk-allowed t))))
+  (let ((n (and (ascii-digits-only-p string)
+                (ignore-errors (parse-integer string :junk-allowed t)))))
     (and (integerp n) (plusp n) n)))
 
 (defun %resolve-output-stream (stream)
