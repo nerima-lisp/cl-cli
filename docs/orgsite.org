@@ -1,0 +1,22 @@
+#+TITLE: cl-cli
+#+DESCRIPTION: A dependency-light Common Lisp CLI toolkit — strict parsing, subcommand dispatch, help, shell completion, and offline documentation generation from a single app spec.
+#+SITE_URL: https://nerima-lisp.github.io/cl-cli/
+#+REPO_URL: https://github.com/nerima-lisp/cl-cli
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/option-values.org][Option Values and Kinds]]
+  - [[file:src/guide/option-relations.org][Option Relations and Grouping]]
+  - [[file:src/guide/commands.org][Commands and Dispatch]]
+  - [[file:src/guide/validation.org][Validation and Exit Codes]]
+  - [[file:src/guide/cli-behavior.org][CLI Behavior]]
+  - [[file:src/guide/shell-completion.org][Shell Completion]]
+  - [[file:src/guide/documentation-generation.org][Documentation Generation]]
+  - [[file:src/guide/migration-guide.org][Migration Guide]]
+  - [[file:src/guide/scope.org][Scope and Non-Goals]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/compatibility.org][Compatibility]]
+- Project
+  - [[file:src/project/development.org][Development]]

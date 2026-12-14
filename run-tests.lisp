@@ -27,7 +27,7 @@
          (directory-pathname (or (find-symbol "PATHNAME-DIRECTORY-PATHNAME" uiop-package)
                                  (error "UIOP does not provide PATHNAME-DIRECTORY-PATHNAME.")))
          (test-file (or *load-truename* *compile-file-truename*))
-         ;; This script sits at the repository root (PACKAGE_STANDARD.md fixes
+         ;; This script sits at the repository root (PACKAGE_STANDARD.org fixes
          ;; the test entry point there), so its own directory IS the root.
          (project-root (funcall directory-pathname test-file))
          (dependency-parent

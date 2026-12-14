@@ -14,7 +14,7 @@
 
 (defparameter +cl-cli-readme+
   (when *load-pathname*
-    (uiop:read-file-string (merge-pathnames #P"README.md" *load-pathname*))))
+    (uiop:read-file-string (merge-pathnames #P"README.org" *load-pathname*))))
 
 (asdf:defsystem "cl-cli"
   :description "Composable Common Lisp CLI parsing and dispatch primitives."
@@ -92,7 +92,7 @@
 
 ;;; The one executable this repository ships, and the only system here with a
 ;;; `:build-operation`. It lives in its own `demo/` directory and its own
-;;; system rather than inside `cl-cli` above, because PACKAGE_STANDARD.md keeps
+;;; system rather than inside `cl-cli` above, because PACKAGE_STANDARD.org keeps
 ;;; a library's `:components` flat and readable as a table of contents, and
 ;;; because a library must never drag a `program-op` entry point into a
 ;;; consumer's image. `cl-regex-kit/cli` is the org precedent for this shape.

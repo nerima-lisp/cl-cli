@@ -28,7 +28,7 @@ jobs:
   # `systems = [ "x86_64-linux" ]` and nothing else, so a second runner OS has
   # no outputs to verify. A one-entry matrix would keep signalling that another
   # platform is a one-line addition here, which is exactly the decision that
-  # was reversed. See PACKAGE_STANDARD.md, the CI granularity section.
+  # was reversed. See PACKAGE_STANDARD.org, the CI granularity section.
   check:
     name: nix flake check (x86_64-linux)
     runs-on: ubuntu-latest
@@ -47,7 +47,7 @@ jobs:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       # Runs the SBCL test suite (checks.default), the ECL suite (checks.ecl),
-      # the treefmt formatting gate (checks.formatting), the mkdocs --strict
+      # the treefmt formatting gate (checks.formatting), the orgsite
       # build (checks.docs), and the structural S-expression gate
       # (checks.paredit-lint). All of them are generated or declared by
       # cl-nix-forge's mkPackageFlake in flake.nix, which is where a new one
@@ -75,7 +75,7 @@ jobs:
   # rebuild) and publishes it as a downloadable artifact, which is the only
   # way to read a coverage report on a machine that cannot `nix build`
   # `x86_64-linux` outputs itself -- see this repo's own
-  # `docs/src/reference/compatibility.md#platforms`.
+  # `docs/src/reference/compatibility.org#platforms`.
   coverage-artifact:
     name: Publish coverage report artifact
     needs: check

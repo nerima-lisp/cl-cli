@@ -35,7 +35,7 @@ coverage.dat
 # --- Credentials ---
 # Not because anyone plans to put a key here, but because the cost of the one
 # time it happens by accident is a rotation across the whole org. See
-# SUPPLY_CHAIN.md for what to do if one is committed anyway.
+# SUPPLY_CHAIN.org for what to do if one is committed anyway.
 .env
 .env.*
 !.env.example
@@ -59,6 +59,3 @@ coverage.dat
 *.abcl
 *.lx64fsl
 *.dx64fsl
-
-# `mkdocs build` run by hand outside Nix (docs/mkdocs.yml sets site_dir: ../site).
-/site/

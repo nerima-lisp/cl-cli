@@ -4,7 +4,7 @@
 ;;;; and exit-code paths end to end.
 ;;;;
 ;;;; `:use #:cl` and nothing else; the library's own symbols arrive through
-;;;; :IMPORT-FROM, per CODING_STANDARD.md.
+;;;; :IMPORT-FROM, per CODING_STANDARD.org.
 (defpackage #:cl-cli/demo
   (:use #:cl)
   (:import-from #:cl-cli

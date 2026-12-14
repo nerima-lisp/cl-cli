@@ -8,10 +8,10 @@
 
     # The org flake preset. Everything this file used to spell out by hand --
     # the `:version` extraction out of cl-cli.asd, `forAllSystems`, the treefmt
-    # eval wired to both `formatter` and `checks.formatting`, the mkdocs
+    # eval wired to both `formatter` and `checks.formatting`, the orgsite
     # package plus its check, the run-tests.lisp gate, the `apps.test`/
     # `apps.default` pair and the devShell -- is the single `mkPackageFlake`
-    # call below. PACKAGE_STANDARD.md distributes that shape as a *template*
+    # call below. PACKAGE_STANDARD.org distributes that shape as a *template*
     # copied by hand into 21 repositories, and the copies drift: cl-weave and
     # cl-prolog-kit have already converged on the preset, and this file's 357 hand-
     # written lines were the last copy in the set still re-deriving all of it.
@@ -25,7 +25,13 @@
     # input graph into flake.lock. They earn it by being consumed for their
     # `lib` outputs, which a bare source tree cannot provide.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -62,7 +68,7 @@
     # cl-host-kit (declared separately below, near cl-json-kit) is the one
     # exception as of the 2026-08-01 uiop->cl-host-kit migration: the main
     # `cl-cli` system's :depends-on now names it too, guarded by `#+sbcl`, so
-    # it is wired through `lispDependencies` instead. DEPENDENCY_POLICY.md's
+    # it is wired through `lispDependencies` instead. DEPENDENCY_POLICY.org's
     # L1 tier no longer means "zero org-internal dependencies" for every
     # member -- see its 2026-08-01 revision -- only that depth still
     # decreases strictly along every edge, which `cl-cli -> cl-host-kit`
@@ -152,6 +158,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       paredit-cli,
       cl-weave,
       cl-prolog-kit,
@@ -171,7 +178,7 @@
       # -- comes from this one list, so leaving aarch64-darwin out takes `nix
       # build` and `nix develop` off the development machine as well. That trade
       # was made on 2026-08-01 and reverted on 2026-08-02; aarch64-darwin carries
-      # no CI gate, which PACKAGE_STANDARD.md's "systems" section accepts
+      # no CI gate, which PACKAGE_STANDARD.org's "systems" section accepts
       # explicitly. aarch64-linux and x86_64-darwin are nobody's verification and
       # are not declared.
       systems = [
@@ -486,10 +493,10 @@
       root = ./.;
 
       # `mkLispSource` is an allowlist -- `*.asd` and `*.lisp` under the root,
-      # nothing else unless named here. README.md is named because cl-cli.asd
+      # nothing else unless named here. README.org is named because cl-cli.asd
       # reads it at ASDF-LOAD time, for `:long-description`, so its absence is
       # not a missing docs file but a system that cannot be found at all.
-      sourceInclude = [ ./README.md ];
+      sourceInclude = [ ./README.org ];
 
       meta = {
         description = "Composable Common Lisp CLI parsing and dispatch primitives.";
@@ -525,19 +532,13 @@
         nativeBuildInputs = verificationTools ctx.pkgs;
       };
 
-      # Rooted at the repository, not at ./docs, so the config path is the same
-      # `docs/mkdocs.yml` a contributor types by hand. `mkDocsSite` builds with
-      # `--strict`, so a broken link or a page missing from the nav fails the
-      # build, and `checks.docs` runs it -- which is what keeps such a break
-      # inside a pull request instead of surfacing as a failed post-merge Pages
-      # deploy.
+      # `orgsite build` validates links and navigation in the checks.docs
+      # gate: a broken link or a page missing from the nav fails the build,
+      # which keeps such a break inside a pull request instead of surfacing
+      # as a failed post-merge Pages deploy.
       docs = {
-        root = ./.;
-        fileset = nixpkgs.lib.fileset.unions [
-          ./docs/mkdocs.yml
-          ./docs/src
-        ];
-        mkdocsYmlName = "docs/mkdocs.yml";
+        root = ./docs;
+        orgsite = orgsite;
       };
 
       # ONE treefmt evaluation drives `nix fmt` and the `checks.formatting`

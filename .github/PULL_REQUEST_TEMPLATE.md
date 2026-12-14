@@ -18,6 +18,6 @@ nix flake check
 
 ## Documentation
 
-- [ ] README.md updated if the user-visible surface changed
+- [ ] README.org updated if the user-visible surface changed
 - [ ] docs/ updated, or the change does not affect documented behavior
 - [ ] New behavior covered by focused tests
