@@ -41,7 +41,7 @@
     # check` gate instead of something only an interactive session would ever
     # notice -- a truncated `defun` still reads as a plausible diff.
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.5.0";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -84,7 +84,7 @@
     };
 
     cl-process-kit = {
-      url = "github:nerima-lisp/cl-process-kit/v3.2.0";
+      url = "github:nerima-lisp/cl-process-kit/v3.4.4";
       flake = false;
     };
 
@@ -112,7 +112,7 @@
     };
 
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       flake = false;
     };
 
